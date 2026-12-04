@@ -1,9 +1,8 @@
 import { Router, type Response, type Request } from 'express'
+import { CreateUserController } from './controllers/user/CreateUserController.js'
 
 const router = Router()
-
-router.get('/test', (req: Request, res: Response) => {
-  return res.json({ nome: 'Dev Bebado' })
-})
+// * rota para criar um usuário
+router.post('/users', CreateUserController.prototype.handle)
 
 export { router }
