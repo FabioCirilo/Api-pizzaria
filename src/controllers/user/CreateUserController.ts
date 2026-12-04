@@ -1,5 +1,5 @@
 import { type Request, type Response } from 'express'
-import { CreateUserService } from '../../services/user/createUserService.js'
+import { CreateUserService } from '../../services/user/CreateUserService.js'
 
 class CreateUserController {
   async handle(req: Request, res: Response) {

@@ -1,3 +1,5 @@
+import prismaClient from '../../prisma/index.js'
+
 interface UserRequest {
   name: string
   email: string
@@ -6,9 +8,38 @@ interface UserRequest {
 
 class CreateUserService {
   async execute({ name, email, password }: UserRequest) {
-    console.log(name)
+    // * Verificar se enviou um email
+    if (!email) {
+      throw new Error('Email incorrect')
+    }
 
-    return { name: name }
+    // * Verificar se o email ja existe
+    const userAlreadyExists = await prismaClient.user.findFirst({
+      where: {
+        email: email
+      }
+    })
+
+    if (userAlreadyExists) {
+      throw new Error('User already exist')
+    }
+
+    // ! Criar usuario
+
+    const user = await prismaClient.user.create({
+      data: {
+        name: name,
+        email: email,
+        password: password
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true
+      }
+    })
+
+    return user
   }
 }
 
