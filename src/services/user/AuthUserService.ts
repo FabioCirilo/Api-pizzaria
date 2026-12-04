@@ -1,5 +1,6 @@
 import { compare } from 'bcryptjs'
 import prismaClient from '../../prisma/index.js'
+import jwt from 'jsonwebtoken'
 
 interface AuthRequest {
   email: string
@@ -26,9 +27,26 @@ class AuthUserService {
       throw new Error('Email ou senha incorrecta ')
     }
 
-    // ! Gerar o jwt e devolcer os dados do usuario: nome, email e id
+    // ! Gerar um token jwt e devolcer os dados do usuario: nome, email e id
 
-    return { ok: true }
+    const token = jwt.sign(
+      {
+        name: user.name,
+        email: user.email
+      },
+      process.env.JWT_SECRET,
+      {
+        subject: user.id,
+        expiresIn: '30d'
+      }
+    )
+
+    return {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      token: token
+    }
   }
 }
 
