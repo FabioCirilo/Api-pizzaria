@@ -1,4 +1,5 @@
 import { Router, type Response, type Request } from 'express'
+import multer from 'multer'
 import { CreateUserController } from './controllers/user/CreateUserController.js'
 import { AuthUserController } from './controllers/user/AuthUserController.js'
 import { DetailUserController } from './controllers/user/DetailUserController.js'
@@ -7,7 +8,12 @@ import { CreateCategoryController } from './controllers/category/CreateCategoryC
 import { ListCategoryController } from './controllers/category/ListCategoryController.js'
 import { CreateProductsController } from './controllers/products/CreateProductsController.js'
 
+import uploadConfig from '../src/config/multer.js'
+
 const router = Router()
+
+const upload = multer(uploadConfig.upload('./tmp'))
+
 // * rota para criar um usuário
 router.post('/users', CreateUserController.prototype.handle)
 router.post('/session', AuthUserController.prototype.handle)
@@ -29,6 +35,7 @@ router.get(
 router.post(
   '/product',
   isAuthenticated,
+  upload.single('file'),
   CreateProductsController.prototype.handle
 )
 
