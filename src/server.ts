@@ -5,12 +5,15 @@ import express, {
 } from 'express'
 import { router } from './routes.js'
 import cors from 'cors'
+import path from 'node:path'
 
 const app = express()
 app.use(express.json())
 app.use(cors())
 
 app.use(router)
+
+app.use('/files', express.static(path.resolve('tmp')))
 
 app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
   if (err instanceof Error) {

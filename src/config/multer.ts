@@ -1,12 +1,16 @@
 import crypto from 'crypto'
 import multer from 'multer'
-import { extname, resolve } from 'path'
+import { extname, resolve } from 'node:path'
+import { mkdirSync } from 'node:fs'
 
 export default {
   upload(folder: string) {
+    const destination = resolve(folder)
+    mkdirSync(destination, { recursive: true })
+
     return {
       storage: multer.diskStorage({
-        destination: resolve(__dirname, '..', '..', folder),
+        destination,
         filename: (request, file, callback) => {
           const fileHash = crypto.randomBytes(16).toString('hex')
           const fileName = `${fileHash}-${file.originalname}`
