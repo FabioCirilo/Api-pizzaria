@@ -1,12 +1,19 @@
-interface DetailsProps {
-  id: string
-  name: string
-  email: string
-}
+import prismaClient from '../../prisma/index.js'
 
 class DetailUserService {
-  async execute() {
-    return { ok: true }
+  async execute(user_id: string) {
+    const user = await prismaClient.user.findFirst({
+      where: {
+        id: user_id
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true
+      }
+    })
+
+    return user
   }
 }
 
