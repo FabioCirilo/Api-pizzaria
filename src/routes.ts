@@ -9,6 +9,7 @@ import { ListCategoryController } from './controllers/category/ListCategoryContr
 import { CreateProductsController } from './controllers/products/CreateProductsController.js'
 
 import uploadConfig from '../src/config/multer.js'
+import { ListByCategoryController } from './controllers/products/ListByCategoryController.js'
 
 const router = Router()
 
@@ -37,6 +38,11 @@ router.post(
   isAuthenticated,
   upload.single('file'),
   CreateProductsController.prototype.handle
+)
+router.get(
+  '/category/product',
+  isAuthenticated,
+  ListByCategoryController.prototype.handle
 )
 
 export { router }
