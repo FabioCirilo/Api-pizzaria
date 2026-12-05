@@ -4,6 +4,7 @@ import { AuthUserController } from './controllers/user/AuthUserController.js'
 import { DetailUserController } from './controllers/user/DetailUserController.js'
 import isAuthenticated from './middlewares/isAuthenticated.js'
 import { CreateCategoryController } from './controllers/category/CreateCategoryController.js'
+import { ListCategoryController } from './controllers/category/ListCategoryController.js'
 
 const router = Router()
 // * rota para criar um usuário
@@ -16,6 +17,11 @@ router.post(
   '/category',
   isAuthenticated,
   CreateCategoryController.prototype.handle
+)
+router.get(
+  '/listCategory',
+  isAuthenticated,
+  ListCategoryController.prototype.handle
 )
 
 export { router }
