@@ -5,6 +5,7 @@ import { DetailUserController } from './controllers/user/DetailUserController.js
 import isAuthenticated from './middlewares/isAuthenticated.js'
 import { CreateCategoryController } from './controllers/category/CreateCategoryController.js'
 import { ListCategoryController } from './controllers/category/ListCategoryController.js'
+import { CreateProductsController } from './controllers/products/CreateProductsController.js'
 
 const router = Router()
 // * rota para criar um usuário
@@ -22,6 +23,13 @@ router.get(
   '/listCategory',
   isAuthenticated,
   ListCategoryController.prototype.handle
+)
+
+// * Rotas de produtos
+router.post(
+  '/product',
+  isAuthenticated,
+  CreateProductsController.prototype.handle
 )
 
 export { router }
