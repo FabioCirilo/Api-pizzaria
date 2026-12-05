@@ -10,15 +10,13 @@ class CreateProductsController {
     if (!req.file) {
       throw new Error('Error upload file')
     } else {
-      const { filename, originalname } = req.file
-
-      console.log(filename)
+      const { filename: image, originalname } = req.file
 
       var product = await createProductsService.execute({
         name,
         description,
         price,
-        image: '',
+        image,
         category_id
       })
     }
