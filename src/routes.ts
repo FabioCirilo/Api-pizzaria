@@ -13,6 +13,7 @@ import { ListByCategoryController } from './controllers/products/ListByCategoryC
 import { CreateOrderController } from './controllers/orders/CreateOrderController.js'
 import { RemoveOrderController } from './controllers/orders/RemoveOrderController.js'
 import { AddItemController } from './controllers/orders/AddItemController.js'
+import { RemoveItemController } from './controllers/orders/RemoveItemController.js'
 
 const router = Router()
 
@@ -53,5 +54,10 @@ router.post('/order', isAuthenticated, CreateOrderController.prototype.handle)
 router.delete('/order', isAuthenticated, RemoveOrderController.prototype.handle)
 
 router.post('/order/add', isAuthenticated, AddItemController.prototype.handle)
+router.delete(
+  '/order/remove',
+  isAuthenticated,
+  RemoveItemController.prototype.handle
+)
 
 export { router }
