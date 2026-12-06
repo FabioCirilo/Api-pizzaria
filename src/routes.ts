@@ -10,6 +10,7 @@ import { CreateProductsController } from './controllers/products/CreateProductsC
 
 import uploadConfig from '../src/config/multer.js'
 import { ListByCategoryController } from './controllers/products/ListByCategoryController.js'
+import { CreateOrderController } from './controllers/orders/CreateOrderController.js'
 
 const router = Router()
 
@@ -44,5 +45,8 @@ router.get(
   isAuthenticated,
   ListByCategoryController.prototype.handle
 )
+
+// * Rotas do pedido (orders)
+router.post('/order', isAuthenticated, CreateOrderController.prototype.handle)
 
 export { router }
