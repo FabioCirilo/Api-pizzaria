@@ -16,6 +16,7 @@ import { AddItemController } from './controllers/orders/AddItemController.js'
 import { RemoveItemController } from './controllers/orders/RemoveItemController.js'
 import { SendOrderController } from './controllers/orders/SendOrderController.js'
 import { ListOrderController } from './controllers/orders/ListOrderController.js'
+import { DetailOrderController } from './controllers/orders/DetailOrderController.js'
 
 const router = Router()
 
@@ -63,5 +64,10 @@ router.delete(
 )
 router.put('/order/send', isAuthenticated, SendOrderController.prototype.handle)
 router.get('/listOrders', isAuthenticated, ListOrderController.prototype.handle)
+router.get(
+  '/order/detail',
+  isAuthenticated,
+  DetailOrderController.prototype.handle
+)
 
 export { router }
