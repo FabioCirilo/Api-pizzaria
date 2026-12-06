@@ -11,6 +11,7 @@ import { CreateProductsController } from './controllers/products/CreateProductsC
 import uploadConfig from '../src/config/multer.js'
 import { ListByCategoryController } from './controllers/products/ListByCategoryController.js'
 import { CreateOrderController } from './controllers/orders/CreateOrderController.js'
+import { RemoveOrderController } from './controllers/orders/RemoveOrderController.js'
 
 const router = Router()
 
@@ -48,5 +49,6 @@ router.get(
 
 // * Rotas do pedido (orders)
 router.post('/order', isAuthenticated, CreateOrderController.prototype.handle)
+router.delete('/order', isAuthenticated, RemoveOrderController.prototype.handle)
 
 export { router }
