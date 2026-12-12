@@ -8,7 +8,7 @@ class DetailOrderService {
   async execute({ order_id }: OrderRequest) {
     const order = await prismaClient.item.findMany({
       where: {
-        id: order_id
+        orderId: order_id
       },
       include: {
         product: true,
