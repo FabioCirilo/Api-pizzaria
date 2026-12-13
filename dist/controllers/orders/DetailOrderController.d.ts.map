@@ -1,0 +1,1 @@
+{"version":3,"file":"DetailOrderController.d.ts","sourceRoot":"","sources":["../../../src/controllers/orders/DetailOrderController.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,OAAO,EAAE,QAAQ,EAAE,MAAM,SAAS,CAAA;AAGhD,cAAM,qBAAqB;IACnB,MAAM,CAAC,GAAG,EAAE,OAAO,EAAE,GAAG,EAAE,QAAQ,+CAQvC;CACF;AAED,OAAO,EAAE,qBAAqB,EAAE,CAAA"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"DetailOrderService.d.ts","sourceRoot":"","sources":["../../../src/services/orders/DetailOrderService.ts"],"names":[],"mappings":"AAEA,UAAU,YAAY;IACpB,QAAQ,EAAE,MAAM,CAAA;CACjB;AAED,cAAM,kBAAkB;IAChB,OAAO,CAAC,EAAE,QAAQ,EAAE,EAAE,YAAY;;;;;;;;;;;;;;;;;;;;;;;;;;;UAYvC;CACF;AAED,OAAO,EAAE,kBAAkB,EAAE,CAAA"}
