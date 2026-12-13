@@ -41,10 +41,15 @@ router.get(
 )
 
 // * Rotas de produtos
+// router.post(
+//   '/product',
+//   isAuthenticated,
+//   upload.single('file'),
+//   CreateProductsController.prototype.handle
+// )
 router.post(
   '/product',
   isAuthenticated,
-  upload.single('file'),
   CreateProductsController.prototype.handle
 )
 router.get(
