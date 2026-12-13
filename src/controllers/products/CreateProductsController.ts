@@ -21,32 +21,31 @@ class CreateProductsController {
       //const { filename: image, originalname } = req.file
       const file: UploadedFile = req.files['file']
 
-      const resultFile = await new Promise((resolve, reject) => {
-        cloudinary.uploader
-          .upload_stream({}, function (error, result) {
-            if (error) {
-              reject(error)
-              return
-            }
+      const resultFile: UploadApiResponse = await new Promise(
+        (resolve, reject) => {
+          cloudinary.uploader
+            .upload_stream({}, function (error, result) {
+              if (error) {
+                reject(error)
+                return
+              }
 
-            resolve(result)
-          })
-          .end(file.data)
+              resolve(result)
+            })
+            .end(file.data)
+        }
+      )
+
+      var product = await createProductsService.execute({
+        name,
+        description,
+        price,
+        image: resultFile.url,
+        category_id
       })
-
-      console.log(resultFile)
-      return res.json({})
-
-      // var product = await createProductsService.execute({
-      //   name,
-      //   description,
-      //   price,
-      //   image,
-      //   category_id
-      // })
     }
 
-    // return res.json(product)
+    return res.json(product)
   }
 }
 
